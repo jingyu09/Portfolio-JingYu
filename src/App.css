@@ -29,8 +29,10 @@ html,
 body {
   width: 100%;
   max-width: 100%;
+  /* "clip" hides sideways overflow without turning body into its own scroller. A body that is a
+     scroller, combined with overscroll-behavior, stopped touch scrolling from reaching the page. */
   overflow-x: hidden;
-  overscroll-behavior: none;
+  overflow-x: clip;
   background: var(--bg);
 }
 
