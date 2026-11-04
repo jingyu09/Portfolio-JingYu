@@ -67,7 +67,7 @@
   font-family: var(--font-meta);
   font-size: var(--fs-meta);
   letter-spacing: var(--ls-meta);
-  color: var(--bone-45);
+  color: var(--bone-60);
 }
 
 /* Current item: a 6px signal square before its number. */

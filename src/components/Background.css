@@ -1,9 +1,11 @@
+/* Warm black with three slow, desaturated glows and a faint grain.
+   Glows stay low-chroma so Swiss Red is the only saturated colour on screen. */
 .bg {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: var(--bg);
+  background: var(--ink-0);
 }
 
 .bg-glow {
@@ -14,27 +16,40 @@
   will-change: transform;
 }
 
+/* bronze, one step less saturated */
 .bg-glow.g1 {
   top: -38vmax;
   left: -26vmax;
-  background: radial-gradient(circle, rgba(196, 150, 104, 0.4) 0%, rgba(196, 150, 104, 0) 62%);
-  animation: glow-a 38s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(176, 146, 116, 0.26) 0%, rgba(176, 146, 116, 0) 62%);
+  animation: glow-a 64s ease-in-out infinite alternate;
 }
 
+/* sage, one step less saturated */
 .bg-glow.g2 {
   bottom: -44vmax;
   right: -30vmax;
-  background: radial-gradient(circle, rgba(110, 142, 116, 0.34) 0%, rgba(110, 142, 116, 0) 62%);
-  animation: glow-b 46s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(122, 134, 120, 0.2) 0%, rgba(122, 134, 120, 0) 62%);
+  animation: glow-b 78s ease-in-out infinite alternate;
 }
 
+/* warm grey (was a cool slate) */
 .bg-glow.g3 {
   top: 18%;
   left: 42%;
   width: 46vmax;
   height: 46vmax;
-  background: radial-gradient(circle, rgba(112, 122, 150, 0.26) 0%, rgba(112, 122, 150, 0) 62%);
-  animation: glow-c 52s ease-in-out infinite alternate;
+  background: radial-gradient(circle, rgba(140, 132, 122, 0.15) 0%, rgba(140, 132, 122, 0) 62%);
+  animation: glow-c 90s ease-in-out infinite alternate;
+}
+
+/* ~3% grain for a paper / fabric feel */
+.bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
 }
 
 @keyframes glow-a {
@@ -55,56 +70,8 @@
   }
 }
 
-.bg-grid {
-  display: none;
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
-  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .bg-glow {
-    animation: none;
-  }
-}
-
-.bg-scene {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 1.4s ease;
-}
-
-.bg-scene.is-ready {
-  opacity: 1;
-  animation: scene-drift 70s ease-in-out infinite alternate;
-}
-
-@keyframes scene-drift {
-  to {
-    transform: scale(1.1) translate(-1.2%, -0.8%);
-  }
-}
-
-/* A soft shade: darker on the left (where the name sits) and at the bottom. */
-.bg-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(11, 10, 9, 0.55) 0%, rgba(11, 10, 9, 0.16) 58%, rgba(11, 10, 9, 0.3) 100%),
-    linear-gradient(0deg, rgba(11, 10, 9, 0.55) 0%, rgba(11, 10, 9, 0) 45%),
-    linear-gradient(180deg, rgba(11, 10, 9, 0.38) 0%, rgba(11, 10, 9, 0) 28%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bg-scene.is-ready {
     animation: none;
   }
 }

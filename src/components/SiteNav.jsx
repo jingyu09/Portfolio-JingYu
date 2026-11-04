@@ -31,9 +31,9 @@ function useActiveSection(ids) {
 
 const navIds = [...nav.map((item) => item.id), "contact"];
 
-// Sticky glass-1 bar. Desktop: numbered section links + Resume + Contact.
+// Sticky glass-1 bar. Desktop: numbered section links + Resume + Contact (#contact).
 // Below 900px the links fold into a Menu button.
-export default function SiteNav({ onMenu, onContact, menuOpen }) {
+export default function SiteNav({ onMenu, menuOpen }) {
   const active = useActiveSection(navIds);
 
   return (
@@ -65,13 +65,13 @@ export default function SiteNav({ onMenu, onContact, menuOpen }) {
             Resume
             <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.5} aria-hidden="true" />
           </a>
-          <button
-            type="button"
+          <a
+            href="#contact"
             className={`link-line site-nav-contact${active === "contact" ? " is-active" : ""}`}
-            onClick={onContact}
+            aria-current={active === "contact" ? "true" : undefined}
           >
             Contact
-          </button>
+          </a>
           <button
             type="button"
             className="link-line site-nav-menu"

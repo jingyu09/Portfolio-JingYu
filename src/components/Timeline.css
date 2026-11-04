@@ -1,0 +1,24 @@
+.cert-row {
+  align-items: start;
+}
+
+.cert-main {
+  grid-column: 3 / span 5;
+}
+
+.cert-verify {
+  grid-column: 8 / -1;
+  justify-self: end;
+}
+
+@media (max-width: 640px) {
+  .cert-main,
+  .cert-verify {
+    grid-column: 1 / -1;
+  }
+
+  .cert-verify {
+    justify-self: start;
+    margin-top: var(--space-3);
+  }
+}

@@ -167,10 +167,10 @@ export default function ContactTicket({ onClose }) {
           value={rating}
           onChange={setRating}
           labels={RATING_LABELS}
-          activeColor="#1c1915"
-          idleColor="rgba(28, 25, 21, 0.2)"
-          tipColor="#1c1915"
-          tipTextColor="#e7dfcf"
+          activeColor="var(--bone)"
+          idleColor="var(--bone-45)"
+          tipColor="var(--bone)"
+          tipTextColor="var(--ink-0)"
           size={26}
           lift={5}
           ariaLabel="Rate my portfolio"
@@ -198,13 +198,13 @@ export default function ContactTicket({ onClose }) {
 
   return (
     <div
-      className="overlay ticket-overlay"
+      className="ticket-overlay"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
       <div ref={wrapRef} className="ticket-wrap" role="dialog" aria-modal="true" aria-label="Contact ticket" onKeyDownCapture={guardKeys}>
-        <button ref={closeRef} className="icon-close ticket-close" onClick={onClose} aria-label="Close ticket">
+        <button ref={closeRef} className="ticket-close" onClick={onClose} aria-label="Close ticket">
           ×
         </button>
 
@@ -224,10 +224,10 @@ export default function ContactTicket({ onClose }) {
           tiltMax={4}
           tiltReach={200}
           resistance={0.35}
-          background="#e7dfcf"
-          stubBackground="#ddd4c1"
-          color="#1c1915"
-          borderColor="rgba(28, 25, 21, 0.3)"
+          background="var(--ink-2)"
+          stubBackground="var(--ink-1)"
+          color="var(--bone)"
+          borderColor="var(--hairline-strong)"
           torn={torn}
           onTear={submit}
           stub={stub}
@@ -235,7 +235,10 @@ export default function ContactTicket({ onClose }) {
         >
           <div className="ticket-body">
             <div className="ticket-top">
-              <span>Admit one</span>
+              <span className="ticket-admit">
+                <span className="ticket-marker" aria-hidden="true" />
+                Admit one
+              </span>
               <span>No. 0001</span>
             </div>
             <h3 className="ticket-name">{profile.name}</h3>
@@ -286,7 +289,7 @@ export default function ContactTicket({ onClose }) {
                   ? "Demo mode: nothing was really sent, because no access key is set yet."
                   : "Message sent. Thank you, I'll reply by email!"}
               </p>
-              <button type="button" className="solid-btn small" onClick={writeAnother} style={{ position: 'relative', zIndex: 50 }}>
+              <button type="button" className="btn-primary ticket-again" onClick={writeAnother}>
                 Write another
               </button>
             </div>

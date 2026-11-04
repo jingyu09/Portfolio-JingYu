@@ -1,0 +1,31 @@
+.site-footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--hairline);
+}
+
+.site-footer-row {
+  align-items: center;
+  padding-block: var(--space-6) var(--space-7);
+  border-top: 1px solid var(--hairline);
+}
+
+.site-footer-copy {
+  grid-column: 1 / span 4;
+  margin: 0;
+}
+
+.site-footer-links {
+  grid-column: 5 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3) var(--space-6);
+}
+
+@media (max-width: 640px) {
+  .site-footer-links {
+    justify-content: flex-start;
+    margin-top: var(--space-4);
+  }
+}

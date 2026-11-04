@@ -1,7 +1,9 @@
+/* Footer logo strip: monochrome, flat, slow. No brand colours, so Swiss Red stays the only
+   saturated colour on the page. */
 .loop {
   position: relative;
   overflow: hidden;
-  padding: 10px 0 16px;
+  padding: var(--space-4) 0;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
@@ -9,7 +11,7 @@
 .loop-track {
   display: flex;
   width: max-content;
-  animation: loop-slide var(--loop-time, 38s) linear infinite;
+  animation: loop-slide var(--loop-time, 60s) linear infinite;
 }
 
 .loop:hover .loop-track {
@@ -19,40 +21,28 @@
 .loop-row {
   display: flex;
   flex-shrink: 0;
-  gap: 12px;
+  gap: var(--space-7);
   margin: 0;
-  padding: 0 6px;
+  padding: 0 calc(var(--space-7) / 2);
   list-style: none;
 }
 
 .loop-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 9px 18px 9px 14px;
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  font-size: 16px;
-  font-weight: 500;
-  color: var(--muted);
+  gap: var(--space-2);
+  font-family: var(--font-meta);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--ls-meta);
+  text-transform: uppercase;
+  color: var(--bone-60);
   white-space: nowrap;
-  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .loop-item svg {
+  width: 18px;
+  height: 18px;
   fill: currentColor;
-  transition: fill 0.2s ease;
-}
-
-.loop-item:hover {
-  color: var(--ink);
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.loop-item:hover svg {
-  fill: var(--brand);
 }
 
 @keyframes loop-slide {

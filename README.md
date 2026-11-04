@@ -42,12 +42,11 @@ Other scripts: `npm run build` (production build into `dist/`) and `npm run prev
 ```
 public/
   CV_HENG_JING_YU.pdf   the CV behind every "Resume" link
-  bg.jpg                background photo (falls back to a gradient if missing)
   favicon.svg
 src/
-  data/portfolio.js     ALL visible content: profile, contact details, the five sections
-  data/logos.js         tech logos shown in the logo loop
-  App.jsx / App.css     page layout and global styles (colour and font variables in :root)
+  data/portfolio.js     ALL visible content: profile, hero, and each section of the page
+  data/logos.js         tech logos shown in the footer logo loop
+  App.jsx / App.css     page layout and global styles (design tokens in :root)
   components/           one .jsx + .css per component
     reactbits/          TearTicket and PeekRating from React Bits
   lib/sendMessage.js    sends the ticket message through Web3Forms
@@ -55,8 +54,8 @@ src/
 
 ## Edit the content
 
-Everything visitors read is in **`src/data/portfolio.js`**: contact details, the five cards,
-and the text inside them. You normally never need to touch the components.
+Everything visitors read is in **`src/data/portfolio.js`**: contact details, the hero, and the
+text of every section. You normally never need to touch the components.
 
 - `showPhone: false` hides the phone number everywhere.
 - To update the CV, replace `public/CV_HENG_JING_YU.pdf` with a file of the same name (or change
@@ -92,5 +91,3 @@ above, and deploy.
   are trademarks of their respective owners.
 - `TearTicket` and `PeekRating` come from [React Bits](https://reactbits.dev). They live in
   `src/components/reactbits/` and are unchanged. Check the React Bits license before reusing them.
-- The crafting idea is a playful nod to sandbox games. This is a personal project, uses no game
-  assets, and is not affiliated with Mojang or Microsoft.

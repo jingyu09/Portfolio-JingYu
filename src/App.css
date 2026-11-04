@@ -12,8 +12,10 @@
   --ink-2: #1f1d19; /* solid card / input */
   --bone: #ece7de; /* primary text */
   --bone-70: rgba(236, 231, 222, 0.7); /* secondary text */
-  --bone-45: rgba(236, 231, 222, 0.45); /* meta / disabled */
+  --bone-60: rgba(236, 231, 222, 0.6); /* meta text: mono labels, dates, numbers (~6.1:1 on ink-0, passes AA at 12px) */
+  --bone-45: rgba(236, 231, 222, 0.45); /* decorative only: connector lines, bullet dashes, disabled (~3.9:1, not for text) */
   --hairline: rgba(236, 231, 222, 0.12); /* dividers */
+  --hairline-strong: rgba(236, 231, 222, 0.2); /* edges of solid floating objects (ticket, inputs) */
 
   /* ---- Color: signal (Swiss Red) ----
      Signal, never decoration: status dot, 6px section marker, current nav item,
@@ -181,7 +183,7 @@
   line-height: var(--lh-meta);
   letter-spacing: var(--ls-meta);
   text-transform: uppercase;
-  color: var(--bone-45);
+  color: var(--bone-60);
 }
 
 /* Primary button: bone fill, ink text, pill. Never red. */
@@ -266,7 +268,7 @@
 
 @keyframes enter-line {
   from {
-    transform: translateY(105%);
+    transform: translateY(130%); /* far enough that no cap top peeks out of the mask */
   }
 }
 
@@ -291,25 +293,9 @@ html {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Legacy variables — used by the current (pre-redesign) components.
-   Removed in step 4 once every component reads the tokens above.
-   -------------------------------------------------------------------------- */
-:root {
-  --bg: #0b0a09;
-  --ink: #f7f3ec;
-  --muted: rgba(247, 243, 236, 0.68);
-  --line: rgba(255, 255, 255, 0.14);
-  --accent: #ffffff;
-  --glass: rgba(255, 255, 255, 0.07);
-  --glass-strong: rgba(255, 255, 255, 0.12);
-  --faint: rgba(247, 243, 236, 0.44);
-  --accent-ink: #0b0c10;
-  --font: "Inter Variable", "Inter", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --display: "Inter Tight Variable", "Inter Variable", "Inter", "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, "Songti SC", serif;
-  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-}
+/* ==========================================================================
+   Base
+   ========================================================================== */
 
 * {
   box-sizing: border-box;
@@ -330,13 +316,14 @@ body {
      scroller, combined with overscroll-behavior, stopped touch scrolling from reaching the page. */
   overflow-x: hidden;
   overflow-x: clip;
-  background: var(--bg);
+  background: var(--ink-0);
 }
 
 body {
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: 18px;
+  color: var(--bone);
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -344,10 +331,19 @@ button {
   font-family: inherit;
 }
 
+a {
+  color: var(--bone);
+}
+
+::selection {
+  background: var(--bone);
+  color: var(--ink-0);
+}
+
 /* Slim, translucent scrollbars instead of the bright default ones. */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  scrollbar-color: var(--bone-45) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -360,9 +356,9 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.28);
+  background: var(--bone-45);
   border: 4px solid transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background-clip: content-box;
 }
 
@@ -370,72 +366,12 @@ button {
   background: transparent;
 }
 
-a {
-  color: var(--accent);
-}
-
-.glass {
-  background: var(--glass);
-  border: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 20px 50px rgba(0, 0, 0, 0.35);
-}
-
 /* Page-level layers sit above the fixed Background. */
 .site-nav,
-.hero,
-.app {
+.hero {
   position: relative;
 }
 
-.hero,
-.app {
+.hero {
   z-index: 1;
-}
-
-/* Transitional (redesign step 2): the old card layout under the new hero.
-   Desktop keeps its one-screen carousel + workbench; the phone keeps FlowPage.
-   Removed in step 4. */
-.app {
-  width: 100%;
-  height: 100svh;
-  min-height: 640px;
-  overflow-x: clip;
-  display: flex;
-  flex-direction: column;
-}
-
-.stage {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.stage-hint {
-  display: none;
-  margin: 14px 28px 0;
-  text-align: left;
-  font-family: var(--mono);
-  font-size: 14px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.dock {
-  display: flex;
-  justify-content: center;
-  padding: 22px 12px 6px;
-}
-
-.app--flow {
-  height: auto;
-  min-height: 0;
-}
-
-.app--flow .stage {
-  flex: none;
-  min-height: 0;
 }

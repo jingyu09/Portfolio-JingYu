@@ -1,5 +1,23 @@
+/* Contact ticket — the site's one signature interaction (D7).
+   Rethemed to the redesign tokens (D22): a dark ink ticket with bone type, floating over a
+   blurred scrim. TearTicket / PeekRating sources are unchanged; their colours come in
+   through props from ContactTicket.jsx, and everything else is styled from here. */
+
 .ticket-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
   overflow: hidden;
+  background: var(--scrim);
+  -webkit-backdrop-filter: var(--scrim-blur);
+  backdrop-filter: var(--scrim-blur);
+  animation: ticket-fade var(--dur-panel) var(--ease-out);
+}
+
+@keyframes ticket-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 /* The whole ticket (plus the status line) is scaled down to fit any screen, so every corner
@@ -13,25 +31,21 @@
   padding: 14px 0 6px;
   transform: translate(-50%, -50%) scale(var(--fit));
   transform-origin: center center;
-  animation: ticket-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  animation: ticket-in var(--dur-panel) var(--ease-out);
+  font-family: var(--font-text);
+  color: var(--bone);
 }
 
 @keyframes ticket-in {
   from {
     opacity: 0;
-    transform: translate(-50%, calc(-50% + 30px)) scale(calc(var(--fit) * 0.92));
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(var(--fit));
+    transform: translate(-50%, calc(-50% + var(--modal-shift))) scale(var(--fit));
   }
 }
 
-.ticket-wrap {
-  --t-ink: #1c1915;
-  --t-mute: rgba(28, 25, 21, 0.64);
-  --t-faint: rgba(28, 25, 21, 0.46);
-  --t-line: rgba(28, 25, 21, 0.2);
+/* Soft shadow under the ticket shape (the paper itself is drawn by TearTicket). */
+.ticket-wrap .tear-ticket {
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.4));
 }
 
 .ticket-close {
@@ -39,29 +53,44 @@
   top: 12px;
   right: 12px;
   z-index: 5;
-  background: var(--t-ink);
-  border-color: var(--t-ink);
-  color: #e7dfcf;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  border: var(--glass-1-border);
+  background: var(--glass-1-fill);
+  color: var(--bone);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease-out);
 }
 
 .ticket-close:hover {
-  background: #3a342c;
+  background: var(--hairline);
 }
 
-/* A warm paper ticket: muted cream rather than bright white, with a printed inner border. */
+.ticket-close:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+/* ---- Ticket body ---- */
 .ticket-body {
   position: relative;
   height: 100%;
   padding: 26px 34px 24px;
-  color: var(--t-ink);
+  color: var(--bone);
 }
 
+/* printed inner border */
 .ticket-body::before {
   content: "";
   position: absolute;
   inset: 12px;
-  border: 1px dashed var(--t-line);
-  border-radius: 14px;
+  border: 1px dashed var(--hairline-strong);
+  border-radius: 12px;
   pointer-events: none;
 }
 
@@ -69,124 +98,147 @@
   display: flex;
   justify-content: space-between;
   padding-right: 44px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid var(--t-ink);
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--bone-45);
+  font-family: var(--font-meta);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--ls-meta);
   text-transform: uppercase;
+  color: var(--bone-70);
+}
+
+.ticket-admit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ticket-marker {
+  width: var(--marker);
+  height: var(--marker);
+  background: var(--signal);
 }
 
 .ticket-name {
-  margin: 14px 0 0;
-  font-family: var(--serif);
-  font-size: 52px;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  margin: var(--space-5) 0 0;
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-h1);
   line-height: 1;
 }
 
 .ticket-role {
-  margin: 4px 0 14px;
-  font-size: 18px;
-  color: var(--t-mute);
+  margin: var(--space-2) 0 var(--space-5);
+  font-size: var(--fs-body);
+  color: var(--bone-70);
 }
 
 .contact-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 18px;
-  border-top: 1px solid var(--t-line);
+  font-size: var(--fs-body);
+  border-top: 1px solid var(--hairline);
 }
 
 .contact-list li {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-3);
   flex-wrap: wrap;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--t-line);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--hairline);
 }
 
 .c-label {
   width: 78px;
   flex: none;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-meta);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--ls-meta);
   text-transform: uppercase;
-  color: var(--t-faint);
+  color: var(--bone-60);
 }
 
 .contact-list a {
-  color: var(--t-ink);
-  font-weight: 500;
+  color: var(--bone);
+  font-weight: var(--fw-medium);
   overflow-wrap: anywhere;
   text-decoration: underline;
-  text-decoration-color: rgba(28, 25, 21, 0.4);
+  text-decoration-color: var(--bone-45);
+  text-decoration-thickness: 1px;
   text-underline-offset: 4px;
+  transition: text-decoration-color var(--dur-hover) var(--ease-out);
+}
+
+.contact-list a:hover {
+  text-decoration-color: var(--signal);
 }
 
 .copy-btn {
-  border: 1px solid rgba(28, 25, 21, 0.45);
+  border: 1px solid var(--hairline-strong);
   background: transparent;
-  color: var(--t-ink);
-  border-radius: 999px;
+  color: var(--bone);
+  border-radius: var(--radius-pill);
   padding: 1px 12px;
-  font-size: 14px;
-  font-weight: 500;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
   cursor: pointer;
+  transition: background-color var(--dur-hover) var(--ease-out);
 }
 
 .copy-btn:hover {
-  background: rgba(28, 25, 21, 0.08);
+  background: var(--hairline);
 }
 
 .ticket-barcode {
   height: 30px;
-  margin-top: 14px;
-  background: linear-gradient(90deg, #1c1915 0px 2px, transparent 2px 4px, #1c1915 4px 6px, transparent 6px 8px, #1c1915 8px 9px, transparent 9px 14px, #1c1915 14px 15px, transparent 15px 18px, #1c1915 18px 21px, transparent 21px 23px, #1c1915 23px 26px, transparent 26px 28px, #1c1915 28px 29px, transparent 29px 31px, #1c1915 31px 33px, transparent 33px 37px, #1c1915 37px 38px, transparent 38px 40px, #1c1915 40px 41px, transparent 41px 46px, #1c1915 46px 48px, transparent 48px 50px, #1c1915 50px 53px, transparent 53px 55px, #1c1915 55px 56px, transparent 56px 61px, #1c1915 61px 62px, transparent 62px 67px, #1c1915 67px 70px, transparent 70px 74px, #1c1915 74px 75px, transparent 75px 77px, #1c1915 77px 78px, transparent 78px 83px, #1c1915 83px 84px, transparent 84px 87px, #1c1915 87px 89px, transparent 89px 91px, #1c1915 91px 94px, transparent 94px 96px, #1c1915 96px 99px, transparent 99px 102px, #1c1915 102px 105px, transparent 105px 107px, #1c1915 107px 108px, transparent 108px 113px, #1c1915 113px 116px, transparent 116px 118px, #1c1915 118px 120px, transparent 120px 122px, #1c1915 122px 125px, transparent 125px 127px, #1c1915 127px 130px, transparent 130px 132px, #1c1915 132px 135px, transparent 135px 137px, #1c1915 137px 139px, transparent 139px 144px, #1c1915 144px 146px, transparent 146px 149px, #1c1915 149px 151px, transparent 151px 156px, #1c1915 156px 158px, transparent 158px 161px, #1c1915 161px 163px, transparent 163px 165px, #1c1915 165px 166px, transparent 166px 168px, #1c1915 168px 169px, transparent 169px 174px, #1c1915 174px 176px, transparent 176px 181px, #1c1915 181px 183px, transparent 183px 186px, #1c1915 186px 190px, transparent 190px 194px, #1c1915 194px 196px, transparent 196px 201px, #1c1915 201px 202px, transparent 202px 204px, #1c1915 204px 207px, transparent 207px 211px, #1c1915 211px 212px, transparent 212px 215px, #1c1915 215px 216px, transparent 216px 220px, #1c1915 220px 222px, transparent 222px 224px, #1c1915 224px 228px, transparent 228px 230px, #1c1915 230px 233px, transparent 233px 238px, #1c1915 238px 240px, transparent 240px 243px, #1c1915 243px 247px, transparent 247px 250px, #1c1915 250px 253px, transparent 253px 257px, #1c1915 257px 260px, transparent 260px 264px, #1c1915 264px 265px, transparent 265px 267px, #1c1915 267px 269px, transparent 269px 273px, #1c1915 273px 277px, transparent 277px 279px, #1c1915 279px 280px, transparent 280px 283px, #1c1915 283px 287px, transparent 287px 292px, #1c1915 292px 296px, transparent 296px 300px, #1c1915 300px 302px, transparent 302px 306px, #1c1915 306px 310px, transparent 310px 313px, #1c1915 313px 314px, transparent 314px 318px, #1c1915 318px 320px, transparent 320px 322px, #1c1915 322px 325px, transparent 325px 327px, #1c1915 327px 329px, transparent 329px 331px, #1c1915 331px 332px, transparent 332px 335px, #1c1915 335px 336px, transparent 336px 338px, #1c1915 338px 340px, transparent 340px 344px, #1c1915 344px 346px, transparent 346px 348px, #1c1915 348px 349px, transparent 349px 353px, #1c1915 353px 355px, transparent 355px 360px, #1c1915 360px 362px, transparent 362px 364px, #1c1915 364px 366px, transparent 366px 371px, #1c1915 371px 373px, transparent 373px 377px, #1c1915 377px 379px, transparent 379px 383px, #1c1915 383px 384px, transparent 384px 386px, #1c1915 386px 387px, transparent 387px 389px, #1c1915 389px 390px, transparent 390px 392px, #1c1915 392px 396px);
+  margin-top: var(--space-4);
+  opacity: 0.8;
+  background: linear-gradient(90deg, var(--bone-70) 0px 2px, transparent 2px 4px, var(--bone-70) 4px 6px, transparent 6px 8px, var(--bone-70) 8px 9px, transparent 9px 14px, var(--bone-70) 14px 15px, transparent 15px 18px, var(--bone-70) 18px 21px, transparent 21px 23px, var(--bone-70) 23px 26px, transparent 26px 28px, var(--bone-70) 28px 29px, transparent 29px 31px, var(--bone-70) 31px 33px, transparent 33px 37px, var(--bone-70) 37px 38px, transparent 38px 40px, var(--bone-70) 40px 41px, transparent 41px 46px, var(--bone-70) 46px 48px, transparent 48px 50px, var(--bone-70) 50px 53px, transparent 53px 55px, var(--bone-70) 55px 56px, transparent 56px 61px, var(--bone-70) 61px 62px, transparent 62px 67px, var(--bone-70) 67px 70px, transparent 70px 74px, var(--bone-70) 74px 75px, transparent 75px 77px, var(--bone-70) 77px 78px, transparent 78px 83px, var(--bone-70) 83px 84px, transparent 84px 87px, var(--bone-70) 87px 89px, transparent 89px 91px, var(--bone-70) 91px 94px, transparent 94px 96px, var(--bone-70) 96px 99px, transparent 99px 102px, var(--bone-70) 102px 105px, transparent 105px 107px, var(--bone-70) 107px 108px, transparent 108px 113px, var(--bone-70) 113px 116px, transparent 116px 118px, var(--bone-70) 118px 120px, transparent 120px 122px, var(--bone-70) 122px 125px, transparent 125px 127px, var(--bone-70) 127px 130px, transparent 130px 132px, var(--bone-70) 132px 135px, transparent 135px 137px, var(--bone-70) 137px 139px, transparent 139px 144px, var(--bone-70) 144px 146px, transparent 146px 149px, var(--bone-70) 149px 151px, transparent 151px 156px, var(--bone-70) 156px 158px, transparent 158px 161px, var(--bone-70) 161px 163px, transparent 163px 165px, var(--bone-70) 165px 166px, transparent 166px 168px, var(--bone-70) 168px 169px, transparent 169px 174px, var(--bone-70) 174px 176px, transparent 176px 181px, var(--bone-70) 181px 183px, transparent 183px 186px, var(--bone-70) 186px 190px, transparent 190px 194px, var(--bone-70) 194px 196px, transparent 196px 201px, var(--bone-70) 201px 202px, transparent 202px 204px, var(--bone-70) 204px 207px, transparent 207px 211px, var(--bone-70) 211px 212px, transparent 212px 215px, var(--bone-70) 215px 216px, transparent 216px 220px, var(--bone-70) 220px 222px, transparent 222px 224px, var(--bone-70) 224px 228px, transparent 228px 230px, var(--bone-70) 230px 233px, transparent 233px 238px, var(--bone-70) 238px 240px, transparent 240px 243px, var(--bone-70) 243px 247px, transparent 247px 250px, var(--bone-70) 250px 253px, transparent 253px 257px, var(--bone-70) 257px 260px, transparent 260px 264px, var(--bone-70) 264px 265px, transparent 265px 267px, var(--bone-70) 267px 269px, transparent 269px 273px, var(--bone-70) 273px 277px, transparent 277px 279px, var(--bone-70) 279px 280px, transparent 280px 283px, var(--bone-70) 283px 287px, transparent 287px 292px, var(--bone-70) 292px 296px, transparent 296px 300px, var(--bone-70) 300px 302px, transparent 302px 306px, var(--bone-70) 306px 310px, transparent 310px 313px, var(--bone-70) 313px 314px, transparent 314px 318px, var(--bone-70) 318px 320px, transparent 320px 322px, var(--bone-70) 322px 325px, transparent 325px 327px, var(--bone-70) 327px 329px, transparent 329px 331px, var(--bone-70) 331px 332px, transparent 332px 335px, var(--bone-70) 335px 336px, transparent 336px 338px, var(--bone-70) 338px 340px, transparent 340px 344px, var(--bone-70) 344px 346px, transparent 346px 348px, var(--bone-70) 348px 349px, transparent 349px 353px, var(--bone-70) 353px 355px, transparent 355px 360px, var(--bone-70) 360px 362px, transparent 362px 364px, var(--bone-70) 364px 366px, transparent 366px 371px, var(--bone-70) 371px 373px, transparent 373px 377px, var(--bone-70) 377px 379px, transparent 379px 383px, var(--bone-70) 383px 384px, transparent 384px 386px, var(--bone-70) 386px 387px, transparent 387px 389px, var(--bone-70) 389px 390px, transparent 390px 392px, var(--bone-70) 392px 396px);
 }
 
+/* ---- Stub: the message form ---- */
 .stub-ui {
   padding: 20px 32px 12px;
   display: flex;
   flex-direction: column;
   gap: 6px;
   cursor: default;
-  color: var(--t-ink);
+  color: var(--bone);
 }
 
 .f-label {
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
 }
 
 .f-label span {
-  font-weight: 400;
-  opacity: 0.6;
+  font-weight: var(--fw-regular);
+  color: var(--bone-60);
 }
 
 .stub-ui input[type="email"],
 .stub-ui textarea {
   width: 100%;
-  border: 1px solid rgba(28, 25, 21, 0.32);
+  border: 1px solid var(--hairline-strong);
   border-radius: 12px;
   padding: 10px 13px;
   font: inherit;
-  font-size: 18px;
-  background: rgba(255, 255, 255, 0.5);
-  color: var(--t-ink);
+  font-size: var(--fs-body);
+  background: var(--ink-0);
+  color: var(--bone);
   touch-action: manipulation;
   user-select: text;
   -webkit-user-select: text;
+  transition: border-color var(--dur-hover) var(--ease-out);
 }
 
 .stub-ui input::placeholder,
 .stub-ui textarea::placeholder {
-  color: var(--t-faint);
+  color: var(--bone-45);
 }
 
 .stub-ui textarea {
@@ -195,12 +247,18 @@
 
 .stub-ui input:focus,
 .stub-ui textarea:focus {
-  outline: 3px solid rgba(28, 25, 21, 0.14);
-  border-color: var(--t-ink);
+  outline: none;
+  border-color: var(--bone);
+}
+
+.stub-ui input:focus-visible,
+.stub-ui textarea:focus-visible {
+  outline: 2px solid var(--bone-45);
+  outline-offset: 1px;
 }
 
 .stub-ui input.invalid {
-  border-color: #a8392b;
+  border-color: var(--signal);
 }
 
 .rate-row {
@@ -226,33 +284,37 @@
 .tear-handle {
   margin-top: auto;
   text-align: center;
-  font-size: 16px;
-  font-weight: 600;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
   padding: 12px 8px;
-  border-radius: 999px;
-  border: 1px dashed rgba(28, 25, 21, 0.45);
-  background: rgba(28, 25, 21, 0.04);
-  color: var(--t-faint);
+  border-radius: var(--radius-pill);
+  border: 1px dashed var(--bone-45);
+  color: var(--bone-60);
   cursor: not-allowed;
   user-select: none;
   -webkit-user-select: none;
+  transition:
+    background-color var(--dur-hover) var(--ease-out),
+    color var(--dur-hover) var(--ease-out);
 }
 
+/* Unlocked: looks like the primary button (bone, never red). */
 .tear-handle.ready {
-  background: var(--t-ink);
-  border: 1px solid var(--t-ink);
-  color: #e7dfcf;
+  background: var(--bone);
+  border: 1px solid var(--bone);
+  color: var(--ink-0);
   cursor: grab;
-  animation: handle-pulse 1.8s ease-in-out infinite;
+  animation: handle-nudge 2.4s var(--ease-out) infinite;
 }
 
-@keyframes handle-pulse {
+@keyframes handle-nudge {
   0%,
+  60%,
   100% {
     transform: translateY(0);
   }
-  50% {
-    transform: translateY(-3px);
+  30% {
+    transform: translateY(3px);
   }
 }
 
@@ -260,21 +322,28 @@
   align-self: center;
   background: none;
   border: none;
-  color: var(--t-ink);
-  font-size: 15px;
+  color: var(--bone-70);
+  font: inherit;
+  font-size: var(--fs-small);
   text-decoration: underline;
+  text-decoration-color: var(--bone-45);
   text-underline-offset: 4px;
   cursor: pointer;
   padding: 2px 4px;
 }
 
+.send-fallback:hover {
+  color: var(--bone);
+}
+
+/* ---- Status line under the ticket ---- */
 .ticket-status {
   min-height: 130px;
   margin-top: 10px;
   padding: 0 10px;
   text-align: center;
-  font-size: 17px;
-  color: var(--ink);
+  font-size: var(--fs-body);
+  color: var(--bone);
 }
 
 .ticket-status p {
@@ -282,16 +351,16 @@
 }
 
 .ticket-status a {
-  color: var(--accent);
+  color: var(--bone);
 }
 
 .ticket-status .bad {
-  color: #ffb4a8;
+  color: var(--signal-text);
 }
 
 .ticket-status .privacy {
-  font-size: 15px;
-  color: var(--muted);
+  font-size: var(--fs-small);
+  color: var(--bone-60);
 }
 
 .ticket-status .ok {
@@ -300,12 +369,13 @@
   gap: 6px;
 }
 
-.solid-btn.small {
-  padding: 7px 14px;
-  font-size: 16px;
+.ticket-again {
+  position: relative;
+  z-index: 50;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .ticket-overlay,
   .ticket-wrap,
   .tear-handle.ready {
     animation: none;

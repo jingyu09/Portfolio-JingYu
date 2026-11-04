@@ -2,11 +2,11 @@ import "./LogoLoop.css";
 
 // A slow, endless strip of tech logos. The list is rendered twice and the track slides by
 // exactly half its width, so the loop is seamless. Pauses on hover; still under reduced motion.
-export default function LogoLoop({ logos, speed = 38 }) {
+export default function LogoLoop({ logos, speed = 60 }) {
   const row = (suffix, hidden) => (
     <ul className="loop-row" aria-hidden={hidden || undefined} key={suffix}>
       {logos.map((logo) => (
-        <li className="loop-item" key={`${suffix}-${logo.name}`} style={{ "--brand": `#${logo.icon.hex}` }}>
+        <li className="loop-item" key={`${suffix}-${logo.name}`}>
           <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
             <path d={logo.icon.path} />
           </svg>

@@ -1,0 +1,24 @@
+.skills-cat {
+  grid-column: 1 / span 3;
+  padding-top: 0.3em; /* align with the first line of the larger skills text */
+}
+
+.skills-items {
+  grid-column: 4 / -1;
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--bone);
+}
+
+@media (max-width: 640px) {
+  .skills-cat,
+  .skills-items {
+    grid-column: 1 / -1;
+  }
+
+  .skills-cat {
+    padding-top: 0;
+    margin-bottom: var(--space-2);
+  }
+}

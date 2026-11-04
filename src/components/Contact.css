@@ -1,0 +1,61 @@
+.contact {
+  padding-bottom: var(--section-gap);
+}
+
+.contact-headline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-mega);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-mega);
+  letter-spacing: var(--ls-mega);
+  color: var(--bone);
+}
+
+/* The email is the main call to action: large, but still a quiet line link. */
+.contact-email {
+  justify-self: start;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--ls-h2);
+  overflow-wrap: anywhere;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.contact-ticket {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-8);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--hairline);
+}
+
+.contact-ticket-note {
+  max-width: var(--measure);
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--bone-70);
+}
+
+@media (max-width: 640px) {
+  .contact-headline {
+    font-size: clamp(56px, 17vw, 72px);
+  }
+
+  .contact-email {
+    font-size: 22px;
+  }
+}

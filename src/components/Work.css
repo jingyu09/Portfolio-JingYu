@@ -1,0 +1,269 @@
+/* Featured project: the one glass-2 panel in the page body. */
+.work-feature {
+  padding: var(--space-6);
+  border-radius: var(--radius-float);
+  background: var(--glass-2-fill);
+  -webkit-backdrop-filter: var(--glass-2-blur);
+  backdrop-filter: var(--glass-2-blur);
+  border: var(--glass-2-border);
+  box-shadow: var(--glass-2-highlight), var(--shadow-float);
+}
+
+.work-name {
+  margin: var(--space-3) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+  color: var(--bone);
+}
+
+.work-summary {
+  max-width: var(--measure);
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--bone-70);
+}
+
+/* Big numbers */
+.work-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  margin: var(--space-7) 0 0;
+}
+
+.work-stat {
+  display: flex;
+  flex-direction: column-reverse; /* number on top, label under; dt stays first in the DOM */
+  justify-content: flex-end; /* in column-reverse this packs to the top, so numbers line up */
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
+}
+
+.work-stat dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-h1);
+  color: var(--bone);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architecture strip: four flat boxes joined by hairline arrows. */
+.arch {
+  --arch-gap: var(--space-6);
+  margin: var(--space-7) 0 0;
+}
+
+.arch-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--arch-gap);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arch-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-flat);
+}
+
+/* connector line */
+.arch-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: var(--arch-gap);
+  height: 1px;
+  background: var(--bone-45);
+}
+
+/* arrow head */
+.arch-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3px);
+  left: calc(100% + var(--arch-gap) - 7px);
+  width: 6px;
+  height: 6px;
+  border-top: 1px solid var(--bone-45);
+  border-right: 1px solid var(--bone-45);
+  transform: rotate(45deg);
+}
+
+.arch-name {
+  font-family: var(--font-text);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-small);
+  color: var(--bone);
+}
+
+.arch-note {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--bone-70);
+}
+
+.work-bullets {
+  margin-top: var(--space-7);
+}
+
+.work-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
+}
+
+.work-stack {
+  margin: 0;
+}
+
+/* Other projects: whole row is the link. */
+.work-row {
+  color: inherit;
+  text-decoration: none;
+  align-items: start;
+}
+
+.work-row:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.work-row-name {
+  grid-column: 1 / span 3;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+  color: var(--bone);
+}
+
+.work-row-desc {
+  grid-column: 4 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--bone-70);
+}
+
+.work-row-go {
+  grid-column: 9;
+  justify-self: end;
+  color: var(--bone-70);
+  transition:
+    color var(--dur-hover) var(--ease-out),
+    transform var(--dur-hover) var(--ease-out);
+}
+
+.work-row:hover .work-row-go {
+  color: var(--bone);
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 900px) {
+  .arch-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* in two columns the arrow out of the 2nd box would point off the edge */
+  .arch-step:nth-child(2n)::after,
+  .arch-step:nth-child(2n)::before {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .work-feature {
+    padding: var(--space-5);
+    border-radius: var(--radius-float-sm);
+  }
+
+  /* Stats as a list: number, then its label beside it. */
+  .work-stats {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--space-6);
+  }
+
+  .work-stat {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding-block: var(--space-3);
+  }
+
+  .work-stat:last-child {
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .work-stat dd {
+    flex: none;
+    min-width: 2.2em;
+    font-size: 40px;
+  }
+
+  /* Vertical request path */
+  .arch-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .arch-step:not(:last-child)::after,
+  .arch-step:nth-child(2n):not(:last-child)::after {
+    display: block;
+    top: 100%;
+    left: var(--space-5);
+    width: 1px;
+    height: var(--space-5);
+  }
+
+  .arch-step:not(:last-child)::before,
+  .arch-step:nth-child(2n):not(:last-child)::before {
+    display: block;
+    top: calc(100% + var(--space-5) - 7px);
+    left: calc(var(--space-5) - 3px);
+    transform: rotate(135deg);
+  }
+
+  .work-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--space-2);
+  }
+
+  .work-row-name {
+    grid-column: 1;
+  }
+
+  .work-row-go {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .work-row-desc {
+    grid-column: 1 / -1;
+  }
+}
