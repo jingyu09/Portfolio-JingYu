@@ -13,7 +13,11 @@ function useReveal() {
     const inView = () => el.getBoundingClientRect().top < window.innerHeight * 0.88;
     if (inView()) return undefined;
 
-    el.classList.add("is-pending");
+    // Hide instantly (no fade-out on load), then re-enable transitions for the reveal.
+    el.classList.add("is-pending", "is-instant");
+    const unfreeze = requestAnimationFrame(() =>
+      requestAnimationFrame(() => el.classList.remove("is-instant"))
+    );
     let raf = 0;
     const check = () => {
       raf = 0;
@@ -33,7 +37,8 @@ function useReveal() {
     window.addEventListener("resize", schedule);
     return () => {
       stop();
-      el.classList.remove("is-pending");
+      cancelAnimationFrame(unfreeze);
+      el.classList.remove("is-pending", "is-instant");
     };
   }, []);
   return ref;

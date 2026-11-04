@@ -222,6 +222,7 @@
   font-family: var(--font-text);
   font-size: var(--fs-small);
   font-weight: var(--fw-medium);
+  line-height: var(--lh-small); /* same height for <a> and <button> */
   text-decoration: none;
   cursor: pointer;
 }
@@ -250,6 +251,20 @@
 .link-line:hover::after,
 .link-line:focus-visible::after {
   transform: scaleX(1);
+}
+
+/* Touch screens: grow line links to a 44px tap target. The underline moves with the padding so
+   it still sits 4px under the text; visually nothing changes. */
+@media (pointer: coarse) {
+  .link-line {
+    --tap-pad: calc((44px - var(--fs-small) * 1.5) / 2);
+    padding-block: var(--tap-pad);
+  }
+
+  .link-line::before,
+  .link-line::after {
+    bottom: calc(var(--tap-pad) - var(--space-1));
+  }
 }
 
 .btn-primary:focus-visible,

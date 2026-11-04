@@ -70,8 +70,9 @@
   }
 }
 
+/* ".bg .bg-glow" matches the specificity of ".bg-glow.g1" etc. and comes later, so it wins. */
 @media (prefers-reduced-motion: reduce) {
-  .bg-glow {
+  .bg .bg-glow {
     animation: none;
   }
 }

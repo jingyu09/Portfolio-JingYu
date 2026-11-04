@@ -124,3 +124,10 @@
     border-left: 0;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .site-menu.is-open .site-menu-list li,
+  .site-menu.is-open .site-menu-links {
+    transition-delay: 0s;
+  }
+}

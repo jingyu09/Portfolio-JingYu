@@ -139,16 +139,30 @@
     transform var(--dur-enter) var(--ease-out) var(--d, 0ms);
 }
 
+.section.is-instant .reveal {
+  transition: none;
+}
+
 .section.is-pending .reveal {
   opacity: 0;
   transform: translateY(var(--enter-shift));
 }
 
-@media (max-width: 640px) {
+/* Narrow tablets: a 3-column label is too thin (labels wrap to 3 lines), so the label sits on
+   top and the content takes the full 12 columns. Rows keep their 9-column inner grid. */
+@media (max-width: 900px) {
   .section-label {
+    grid-column: 1 / -1;
     position: static;
     margin-bottom: var(--space-5);
   }
+
+  .section-body {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
 
   .section-body,
   .row {

@@ -21,6 +21,9 @@
 }
 
 .site-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* tap target */
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: var(--fw-medium);
