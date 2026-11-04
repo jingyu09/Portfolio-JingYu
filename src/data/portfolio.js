@@ -11,6 +11,26 @@ export const profile = {
   resume: "/CV_HENG_JING_YU.pdf"
 };
 
+// Hero (redesign): one-line positioning and the four-column meta row under it.
+export const hero = {
+  positioning: "Backend · Java / Spring Boot · High-concurrency systems",
+  meta: [
+    { label: "Role", value: "CS Year 2 · UM" },
+    { label: "Based in", value: "Kuala Lumpur, MY" },
+    { label: "Status", value: "Open to internship", signal: true },
+    { label: "Local time", clock: "Asia/Kuala_Lumpur", suffix: "MYT" }
+  ]
+};
+
+// Top navigation (redesign). Each id is the anchor of a section on the long page (D5 order).
+export const nav = [
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "skills", label: "Skills" },
+  { id: "education", label: "Education" },
+  { id: "experience", label: "Experience" }
+];
+
 // slot = position on the 3x3 workbench (0-8, left to right, top to bottom).
 // 1 = top, 3 = left, 4 = centre, 5 = right, 7 = bottom, so the 5 items form a plus shape.
 export const sections = [

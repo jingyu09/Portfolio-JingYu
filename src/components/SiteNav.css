@@ -1,0 +1,115 @@
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--nav-h);
+  background: var(--glass-1-fill);
+  -webkit-backdrop-filter: var(--glass-1-blur);
+  backdrop-filter: var(--glass-1-blur);
+  border-bottom: var(--glass-1-border);
+  box-shadow: var(--glass-1-highlight);
+}
+
+.site-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: 100%;
+  max-width: var(--grid-max);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
+
+.site-nav-brand {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: var(--fw-medium);
+  letter-spacing: -0.03em;
+  color: var(--bone);
+  text-decoration: none;
+}
+
+.site-nav-links {
+  flex: 1;
+  min-width: 0;
+}
+
+.site-nav-links ol {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav-links a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  font-family: var(--font-text);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  color: var(--bone-70);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-hover) var(--ease-out);
+}
+
+.site-nav-links a:hover,
+.site-nav-links a.is-active {
+  color: var(--bone);
+}
+
+.site-nav-num {
+  position: relative;
+  font-family: var(--font-meta);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--ls-meta);
+  color: var(--bone-45);
+}
+
+/* Current item: a 6px signal square before its number. */
+.site-nav-links a.is-active .site-nav-num::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * (var(--marker) + var(--space-2)));
+  width: var(--marker);
+  height: var(--marker);
+  background: var(--signal);
+  transform: translateY(-50%);
+}
+
+.site-nav-links a:focus-visible,
+.site-nav-brand:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.site-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-left: auto;
+}
+
+.site-nav-contact.is-active::after {
+  transform: scaleX(1);
+}
+
+.site-nav-menu {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .site-nav-links,
+  .site-nav-contact {
+    display: none;
+  }
+
+  .site-nav-menu {
+    display: inline-flex;
+  }
+}

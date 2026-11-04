@@ -1,0 +1,115 @@
+/* About 90% of the screen, so the next section peeks in and invites a scroll.
+   Content sits at the bottom of the frame. */
+.hero {
+  display: flex;
+  min-height: calc(90svh - var(--nav-h));
+  padding-block: var(--space-9) var(--space-7);
+}
+
+.hero-grid {
+  align-content: end;
+  row-gap: 0;
+}
+
+.hero-name {
+  grid-column: 1 / span 10;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-mega);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-mega);
+  letter-spacing: var(--ls-mega);
+  color: var(--bone);
+}
+
+/* Line-mask reveal: each line rises from behind its own mask. */
+.hero-line {
+  display: block;
+  overflow: hidden;
+  /* room for descenders (the "g" in Heng / Jing) inside the mask */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.hero-line-inner {
+  display: block;
+  animation: enter-line var(--dur-enter) var(--ease-out) var(--d, 0ms) both;
+}
+
+.hero-positioning {
+  grid-column: 1 / span 8;
+  margin: var(--space-6) 0 0;
+  font-family: var(--font-text);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
+  color: var(--bone-70);
+}
+
+.hero-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-6);
+}
+
+/* Swiss meta row: hairline on top, four equal columns of mono label + value. */
+.hero-meta {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--grid-gutter);
+  margin: var(--space-8) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
+}
+
+.hero-meta-item {
+  min-width: 0;
+}
+
+.hero-meta dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-text);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--bone);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-dot {
+  flex: none;
+  width: var(--marker);
+  height: var(--marker);
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: calc(88svh - var(--nav-h));
+    padding-block: var(--space-8) var(--space-6);
+  }
+
+  .hero-positioning {
+    margin-top: var(--space-5);
+  }
+
+  .hero-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-5);
+    margin-top: var(--space-7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-line-inner {
+    animation: none;
+  }
+}

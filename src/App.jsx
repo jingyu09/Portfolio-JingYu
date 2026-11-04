@@ -8,13 +8,13 @@ import Workbench from "./components/Workbench";
 import SectionModal from "./components/SectionModal";
 import QuickRead from "./components/QuickRead";
 import ContactTicket from "./components/ContactTicket";
-import IntroSplash from "./components/IntroSplash";
+import SiteNav from "./components/SiteNav";
+import Hero from "./components/Hero";
 import LogoLoop from "./components/LogoLoop";
 import PixelMenu from "./components/PixelMenu";
 import { logos } from "./data/logos";
 
 const STORAGE_KEY = "jingyu-portfolio-viewed";
-const INTRO_KEY = "jingyu-portfolio-intro";
 
 // True on phone-sized screens, where the page is one long scroll instead of the carousel.
 function useCompact() {
@@ -27,14 +27,6 @@ function useCompact() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
   return compact;
-}
-
-function introAlreadySeen() {
-  try {
-    return sessionStorage.getItem(INTRO_KEY) === "1";
-  } catch (error) {
-    return false;
-  }
 }
 
 function loadViewed() {
@@ -57,13 +49,12 @@ export default function App() {
   const [crafted, setCrafted] = useState(false);
   const [ticketOpen, setTicketOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [showIntro, setShowIntro] = useState(() => !introAlreadySeen());
   const craftTimer = useRef(null);
   const popTimer = useRef(null);
 
   const count = sections.filter((s) => viewed[s.id]).length;
   const ready = count === sections.length;
-  const modalOpen = openId !== null || quickOpen || ticketOpen || menuOpen || showIntro;
+  const modalOpen = openId !== null || quickOpen || ticketOpen || menuOpen;
   const openData = sections.find((s) => s.id === openId) || null;
 
   useEffect(() => {
@@ -101,15 +92,6 @@ export default function App() {
     setOpenId(null);
   }, [openId]);
 
-  const finishIntro = useCallback(() => {
-    try {
-      sessionStorage.setItem(INTRO_KEY, "1");
-    } catch (error) {
-      // fine: the intro will just play again on refresh
-    }
-    setShowIntro(false);
-  }, []);
-
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   const craft = () => {
@@ -125,55 +107,13 @@ export default function App() {
   return (
     <>
       <Background />
-      <div className={`app${compact ? " app--flow" : ""}`}>
-        <header className="topbar">
-          <div className="brand">
-            <span className="brand-name" aria-label={profile.name}>
-              {profile.name
-                .split(" ")
-                .map((word) => word[0])
-                .join("")}
-            </span>
-          </div>
-          <div className="topbar-actions">
-            <span className="progress-pill" aria-live="polite">
-              Workbench {count}/{sections.length}
-            </span>
-            {compact ? null : (
-              <button className="pill-btn" onClick={() => setQuickOpen(true)}>
-                Quick read
-              </button>
-            )}
-            <button className="pill-btn" onClick={() => setMenuOpen(true)} aria-haspopup="dialog">
-              Menu
-            </button>
-          </div>
-        </header>
+      <SiteNav onMenu={() => setMenuOpen(true)} onContact={() => setTicketOpen(true)} menuOpen={menuOpen} />
+      <Hero />
 
+      {/* Transitional: the old card layout stays below the new hero until each section is
+          rebuilt in redesign step 3, then it is removed in step 4. */}
+      <div className={`app${compact ? " app--flow" : ""}`}>
         <main className="stage">
-          <section className="hero">
-            <h1 className="hero-title">
-              {profile.name.split(" ")[0]}
-              <br />
-              {profile.name.split(" ").slice(1).join(" ")}
-            </h1>
-            <p className="hero-role">{profile.role}</p>
-            <nav className="hero-index" aria-label="Sections">
-              <span className="hero-index-label">Index</span>
-              <ul>
-                {sections.map((section, i) => (
-                  <li key={section.id}>
-                    <button
-                      className={`${i === index ? "on" : ""}${viewed[section.id] ? " seen" : ""}`}
-                      onClick={() => setIndex(i)}
-                    >
-                      {section.title}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </section>
           {compact ? (
             <FlowPage
               sections={sections}
@@ -259,7 +199,6 @@ export default function App() {
           setTicketOpen(true);
         }}
       />
-      {showIntro ? <IntroSplash onFinish={finishIntro} /> : null}
 
       {openData ? <SectionModal section={openData} onClose={closeSection} /> : null}
       {quickOpen ? <QuickRead onClose={() => setQuickOpen(false)} /> : null}
