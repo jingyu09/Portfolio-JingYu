@@ -1,4 +1,4 @@
-# Heng Jing Yu — interactive portfolio
+# Heng Jing Yu — portfolio
 
 Personal portfolio of Heng Jing Yu, a Computer Science (Information Systems) student at the
 University of Malaya focusing on backend development (Java, Spring Boot, Redis, RabbitMQ,
@@ -8,20 +8,32 @@ high-concurrency systems).
 
 ## What it does
 
-- **Desktop:** open each card in the carousel to collect five items for the workbench. When all
-  five are collected, a "Craft the ticket!" button appears. The crafted ticket shows my contact
-  details, and tearing off the stub sends me a message (email + optional text + rating).
-- **Quick read** (top right) shows everything as plain text, so nobody has to play the game to
-  find the information.
-- **Phone (≤ 640px):** the same content as one long scrolling page.
-- A short intro animation plays once per browser session (click or press any key to skip).
+One scrolling page that shows everything without clicking through anything:
+
+- **Hero:** name, a one-line focus, Resume / GitHub / LinkedIn, and a row with role, location,
+  status and my local time.
+- **01 Selected work:** Blueprint Seckill with its key numbers and a four-layer request path
+  drawn in code, followed by smaller projects.
+- **02 About · 03 Skills · 04 Education & Certifications · 05 Experience**
+- **06 Contact:** email and links. "Leave a message" opens a tear-off ticket: tearing off the
+  stub sends me a message (your email + optional text + a rating). There is also a plain
+  "send without tearing" button.
+- The top bar marks the section you are reading. At 900px wide or less it folds into a Menu panel.
+- Works from 320px phones up, by keyboard, and with reduced motion turned on.
+
+## Design
+
+Swiss grid for structure, a quiet warm-dark palette, and glass only for things that float
+(top bar, menu, ticket, featured project). One accent colour, a signal red, is kept for small
+markers. All colours, type sizes, spacing and motion come from the tokens in `src/App.css`
+(`:root`).
 
 ## Tech stack
 
 - [Vite](https://vitejs.dev) 5 + [React](https://react.dev) 18
 - [Motion](https://motion.dev) for the ticket animation
-- Fonts: Inter, Inter Tight, Instrument Serif and JetBrains Mono via [Fontsource](https://fontsource.org)
-- Icons: [Hugeicons](https://hugeicons.com) (rating) and [Simple Icons](https://simpleicons.org) (tech logos)
+- Fonts: Inter, Inter Tight and JetBrains Mono via [Fontsource](https://fontsource.org)
+- Icons: [Hugeicons](https://hugeicons.com) (arrows, rating) and [Simple Icons](https://simpleicons.org) (tech logos)
 - Messages: [Web3Forms](https://web3forms.com)
 - Hosting: [Vercel](https://vercel.com)
 
