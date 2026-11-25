@@ -38,9 +38,9 @@ export default function App() {
         <Hero />
         <Work />
         <About />
+        <Experience />
         <Skills />
         <Education />
-        <Experience />
         <Contact onOpenTicket={openTicket} />
       </main>
       <SiteFooter />

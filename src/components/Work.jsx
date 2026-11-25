@@ -26,7 +26,40 @@ function Architecture({ layers }) {
   );
 }
 
-// 01 Selected Work: the featured project as a glass-2 panel, other projects as rows.
+// Award-winning team project: a flat block (hairlines, no glass) under the featured panel,
+// so the glass panel stays the single floating object in the page body.
+function Award({ a }) {
+  return (
+    <article className="work-award reveal" style={stagger(2)}>
+      <div className="work-award-head">
+        <p className="meta">{a.kind}</p>
+        <p className="meta">{a.period}</p>
+      </div>
+      <h3 className="work-name">{a.name}</h3>
+      <p className="work-summary">{a.summary}</p>
+
+      <dl className="work-stats">
+        {a.stats.map((s) => (
+          <div className="work-stat" key={s.label}>
+            <dt className="meta">{s.label}</dt>
+            <dd>{s.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <p className="meta work-award-role">{a.role}</p>
+      <ul className="row-bullets work-award-bullets">
+        {a.bullets.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
+      <p className="meta work-stack work-award-stack">{a.stack.join(" · ")}</p>
+    </article>
+  );
+}
+
+// 01 Selected Work: the featured project as a glass-2 panel, the award as a flat block,
+// other projects as rows.
 export default function Work() {
   const p = work.featured;
   return (
@@ -61,10 +94,12 @@ export default function Work() {
         </div>
       </article>
 
-      <h3 className="section-sub meta reveal" style={stagger(2)}>
+      <Award a={work.award} />
+
+      <h3 className="section-sub meta reveal" style={stagger(3)}>
         More projects
       </h3>
-      <ul className="rows reveal" style={stagger(3)}>
+      <ul className="rows reveal" style={stagger(4)}>
         {work.others.map((o) => (
           <li key={o.name}>
             <a className="row work-row" href={o.url} target="_blank" rel="noopener noreferrer">

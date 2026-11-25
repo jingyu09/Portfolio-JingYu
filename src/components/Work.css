@@ -138,6 +138,38 @@
   margin: 0;
 }
 
+/* Award: flat block, Swiss hairlines top and bottom, no glass and no rounded corners. */
+.work-award {
+  margin-top: var(--space-8);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.work-award-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+}
+
+.work-award-head .meta {
+  margin: 0;
+}
+
+.work-award-role {
+  margin: var(--space-7) 0 0;
+  color: var(--bone);
+}
+
+.work-award-bullets {
+  margin-top: var(--space-3);
+}
+
+.work-award-stack {
+  margin-top: var(--space-5);
+}
+
 /* Other projects: whole row is the link. */
 .work-row {
   color: inherit;

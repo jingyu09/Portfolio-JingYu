@@ -28,10 +28,10 @@ function Rows({ items, delay }) {
   );
 }
 
-// 04 Education & Certifications
+// 05 Education & Certifications
 export function Education() {
   return (
-    <Section id="education" num="04" label="Education & Certifications">
+    <Section id="education" num="05" label="Education & Certifications">
       <Rows items={education} delay={1} />
 
       <h3 className="section-sub meta reveal" style={stagger(2)}>
@@ -45,16 +45,20 @@ export function Education() {
               <h4 className="row-title">{c.title}</h4>
               <p className="row-org">{c.org}</p>
             </div>
-            <a
-              className="link-line cert-verify"
-              href={c.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Verify ${c.title} on Credly`}
-            >
-              Verify
-              <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.5} aria-hidden="true" />
-            </a>
+            {c.url ? (
+              <a
+                className="link-line cert-verify"
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Verify ${c.title} on Credly`}
+              >
+                Verify
+                <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={1.5} aria-hidden="true" />
+              </a>
+            ) : (
+              <p className="meta cert-verify cert-id">ID {c.credentialId}</p>
+            )}
           </li>
         ))}
       </ol>
@@ -62,10 +66,10 @@ export function Education() {
   );
 }
 
-// 05 Experience
+// 03 Experience
 export function Experience() {
   return (
-    <Section id="experience" num="05" label="Experience">
+    <Section id="experience" num="03" label="Experience">
       <Rows items={experience} delay={1} />
     </Section>
   );

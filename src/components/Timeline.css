@@ -11,6 +11,13 @@
   justify-self: end;
 }
 
+/* No public verify link: show the credential ID in the same spot, as plain meta text. */
+.cert-id {
+  margin: 0;
+  color: var(--bone-70);
+  white-space: nowrap;
+}
+
 @media (max-width: 640px) {
   .cert-main,
   .cert-verify {

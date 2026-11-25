@@ -13,8 +13,8 @@ One scrolling page that shows everything without clicking through anything:
 - **Hero:** name, a one-line focus, Resume / GitHub / LinkedIn, and a row with role, location,
   status and my local time.
 - **01 Selected work:** Blueprint Seckill with its key numbers and a four-layer request path
-  drawn in code, followed by smaller projects.
-- **02 About · 03 Skills · 04 Education & Certifications · 05 Experience**
+  drawn in code, then JERAT (4th place, National Agentic AI Challenge 2026) and smaller projects.
+- **02 About · 03 Experience · 04 Skills · 05 Education & Certifications**
 - **06 Contact:** email and links. "Leave a message" opens a tear-off ticket: tearing off the
   stub sends me a message (your email + optional text + a rating). There is also a plain
   "send without tearing" button.

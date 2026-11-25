@@ -26,14 +26,14 @@ export const hero = {
 export const nav = [
   { id: "work", label: "Work" },
   { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
   { id: "skills", label: "Skills" },
-  { id: "education", label: "Education" },
-  { id: "experience", label: "Experience" }
+  { id: "education", label: "Education" }
 ];
 
 // ---------------------------------------------------------------------------
-// Long-page sections (redesign). Order on the page: Work, About, Skills,
-// Education & Certifications, Experience, Contact.
+// Long-page sections (redesign). Order on the page: Work, About, Experience, Skills,
+// Education & Certifications, Contact (D28: Experience moved up under About).
 // ---------------------------------------------------------------------------
 
 const seckillBullets = [
@@ -67,6 +67,28 @@ export const work = {
     bullets: seckillBullets.slice(1),
     stack: ["Java", "Spring Boot", "Redis", "Lua", "RabbitMQ", "MySQL", "Apache JMeter", "Vanilla JS"]
   },
+  // D27: award-winning team project. Only Jing Yu's own part is claimed (ML, UI/UX, strategy,
+  // live demo). The agent loop, safety gate, LLM layer and deployment were teammates' work.
+  award: {
+    name: "JERAT",
+    kind: "Award · National Agentic AI Challenge 2026",
+    summary:
+      "A training agent that safely simulates scams across SMS, chat, email and phone calls, so people learn to spot the real ones. Built by Team SateKing (University of Malaya) for Festival IDEA Putrajaya 2026.",
+    stats: [
+      { value: "4th", label: "Place out of 148 entries · IPT category" },
+      { value: "RM2k", label: "R&D matching grant" },
+      { value: "0.945", label: "Best F1 · linear SVM" }
+    ],
+    role: "My role: ML engineer, UI/UX designer and strategy planner",
+    bullets: [
+      "Benchmarked 7 classifiers on a 241-message scam corpus with scikit-learn; the best, a linear SVM, reached F1 0.945.",
+      "Integrated Naive Bayes and Logistic Regression as a second-opinion scam detector in the product.",
+      "Designed the user experience for scam simulations across SMS, chat, email and phone-call scenarios, and shaped the product strategy and pitch.",
+      "Ran the live product demo on stage at the national Grand Final."
+    ],
+    stack: ["Python", "scikit-learn", "Linear SVM", "Naive Bayes", "Logistic Regression", "UI/UX"],
+    period: "Nov 2026"
+  },
   others: [
     {
       name: "Dating-App · Random Forest",
@@ -81,7 +103,7 @@ export const work = {
 // 02 About
 export const about = {
   statement:
-    "Year 2 Computer Science (Information Systems) student at the University of Malaya with a strong foundation in backend development, Java, and database systems. Experienced in building high-concurrency systems and managing project logistics. Quick learner, adaptable, and comfortable working in multilingual environments.",
+    "Year 2 Computer Science (Information Systems) student at the University of Malaya (CGPA 3.90), focused on backend development with Java and Spring Boot. Built a high-concurrency flash-sale system with zero oversold items, and placed 4th of 148 entries at a national Agentic AI challenge.",
   facts: [
     { label: "Studying", value: "B.CS (Information System), University of Malaya" },
     { label: "CGPA", value: "3.90 (UM) · 4.00 (Matriculation)" },
@@ -138,8 +160,21 @@ export const education = [
   }
 ];
 
-// A course-completion certificate, not the CCNA certification exam: never write "CCNA Certified".
+// Newest first. Course / training credentials, not certification exams: never write
+// "CCNA Certified" or "AWS Certified". An entry without url shows its credential ID instead.
 export const certifications = [
+  {
+    title: "AWS Academy Graduate – Cloud Foundations (Training Badge)",
+    org: "Amazon Web Services",
+    period: "Nov 2026",
+    url: "https://www.credly.com/badges/0316b1ee-cbbb-4eca-bb7b-859905d5f434"
+  },
+  {
+    title: "AWS Cendekiawan Malaysia AI Learning Path",
+    org: "Elitery",
+    period: "Nov 2026",
+    credentialId: "032149BECF"
+  },
   {
     title: "CCNA: Introduction to Networks",
     org: "Cisco Networking Academy · Universiti Malaya",
@@ -148,17 +183,17 @@ export const certifications = [
   }
 ];
 
-// 05 Experience
+// 03 Experience (D28: verb-led, one result per line)
 export const experience = [
   {
     title: "HOD of Logistics",
     org: "Mental Health Week 2025",
     period: "Oct 2025 – Dec 2025",
     bullets: [
-      "Directed a logistics committee to execute end-to-end campus event operations, ensuring seamless execution for 178 attendees.",
-      "Managed a strict RM3,000 budget by strategically procuring 85 essential items, negotiating vendor quotes for custom apparel, and sourcing bulk supplies.",
-      "Developed a comprehensive inventory tracking and financial budgeting system using Google Workspace (Google Sheets) to monitor real-time expenses.",
-      "Streamlined material distribution and event transport by coordinating on-demand courier schedules, achieving zero delivery delays."
+      "Led the logistics committee for a 178-attendee campus event, with zero delivery delays.",
+      "Managed a strict RM3,000 budget across 85 procured items, negotiating vendor quotes for custom apparel.",
+      "Built an inventory and budget tracker in Google Sheets to monitor expenses in real time.",
+      "Coordinated on-demand courier schedules for material distribution and event transport."
     ]
   },
   {
@@ -166,8 +201,8 @@ export const experience = [
     org: "Kolej Matrikulasi Johor",
     period: "Jul 2024 – May 2025",
     bullets: [
-      "Member of the 7S Exco under the Student Representative Council (Jawatankuasa Perwakilan Pelajar), 2024/2025 session.",
-      "Acted as a bridge between students and the Exco Kerohanian unit, coordinating meaningful and value-driven activities."
+      "Coordinated value-driven activities as the link between students and the Exco Kerohanian unit.",
+      "Served on the 7S Exco of the Student Representative Council (Jawatankuasa Perwakilan Pelajar), 2024/2025 session."
     ]
   },
   {
