@@ -46,6 +46,8 @@
   --fs-h2: 32px;
   --lh-h2: 1.15;
   --ls-h2: -0.02em;
+  --lh-lead: 1.35; /* h2-size sentences that wrap: looser than a heading */
+  --ls-lead: -0.015em;
 
   --fs-h3: 22px;
   --lh-h3: 1.3;

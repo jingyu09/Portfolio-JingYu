@@ -103,7 +103,9 @@ export const work = {
 // 02 About
 export const about = {
   statement:
-    "Year 2 Computer Science (Information Systems) student at the University of Malaya (CGPA 3.90), focused on backend development with Java and Spring Boot. Built a high-concurrency flash-sale system with zero oversold items, and placed 4th of 148 entries at a national Agentic AI challenge.",
+    "Computer Science student focused on backend development with Java and Spring Boot.",
+  detail:
+    "Built a high-concurrency flash-sale system with zero oversold items, and placed 4th of 148 entries at a national Agentic AI challenge.",
   facts: [
     { label: "Studying", value: "B.CS (Information System), University of Malaya" },
     { label: "CGPA", value: "3.90 (UM) · 4.00 (Matriculation)" },

@@ -1,12 +1,22 @@
 .about-statement {
   grid-column: 1 / span 8;
   margin: 0;
-  font-family: var(--font-display);
+  max-width: 20em;
+  font-family: var(--font-text);
   font-size: var(--fs-h2);
   font-weight: var(--fw-regular);
-  line-height: var(--lh-h2);
-  letter-spacing: var(--ls-h2);
+  line-height: var(--lh-lead);
+  letter-spacing: var(--ls-lead);
   color: var(--bone);
+  text-wrap: balance;
+}
+
+.about-detail {
+  max-width: var(--measure);
+  margin: var(--space-5) 0 0;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--bone-70);
   text-wrap: pretty;
 }
 
