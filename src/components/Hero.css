@@ -17,7 +17,7 @@
   font-family: var(--font-display);
   font-size: var(--fs-mega);
   font-weight: var(--fw-medium);
-  line-height: var(--lh-mega);
+  line-height: var(--lh-name);
   letter-spacing: var(--ls-mega);
   color: var(--bone);
 }
@@ -27,8 +27,8 @@
   display: block;
   overflow: hidden;
   /* room for descenders (the "g" in Heng / Jing) inside the mask */
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
+  padding-bottom: 0.16em;
+  margin-bottom: -0.16em;
 }
 
 .hero-line-inner {

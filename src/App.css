@@ -36,6 +36,7 @@
   /* ---- Type: scale (size / line-height / tracking) ---- */
   --fs-mega: clamp(72px, 11vw, 176px);
   --lh-mega: 0.9;
+  --lh-name: 1; /* two-line hero name: the "g" of line 1 must clear the "Y" of line 2 */
   --ls-mega: -0.045em;
 
   --fs-h1: clamp(40px, 5vw, 72px);

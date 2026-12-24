@@ -160,9 +160,16 @@ export const education = [
   }
 ];
 
-// Newest first. Course / training credentials, not certification exams: never write
-// "CCNA Certified" or "AWS Certified". An entry without url shows its credential ID instead.
+// Newest first. The AWS and Cisco entries are course / training credentials, not certification
+// exams: never write "CCNA Certified" or "AWS Certified". An entry without url shows its
+// credential ID instead.
 export const certifications = [
+  {
+    title: "Omada Certified Network Administrator (OCNA) – Wireless",
+    org: "Omada by TP-Link",
+    period: "Dec 2026",
+    credentialId: "3D4EBAF52BF7472C"
+  },
   {
     title: "AWS Academy Graduate – Cloud Foundations (Training Badge)",
     org: "Amazon Web Services",
