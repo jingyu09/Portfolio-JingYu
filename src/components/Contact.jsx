@@ -35,7 +35,7 @@ export default function Contact({ onOpenTicket }) {
       </div>
 
       <div className="contact-ticket reveal" style={stagger(4)}>
-        <p className="contact-ticket-note">The ticket has my contact details and a short message form.</p>
+        <p className="contact-ticket-note">Prefer a form? Tear off a ticket and leave a message.</p>
         <button type="button" className="btn-primary" onClick={onOpenTicket} aria-haspopup="dialog">
           Leave a message
         </button>

@@ -11,7 +11,8 @@ high-concurrency systems).
 One scrolling page that shows everything without clicking through anything:
 
 - **Hero:** name, a one-line focus, Resume / GitHub / LinkedIn, and a row with role, location,
-  status and my local time.
+  status and my local time. Beside the name, a simplified animated run of Blueprint Seckill:
+  requests pass the rate limiter, Redis and RabbitMQ until the stock is sold out.
 - **01 Selected work:** Blueprint Seckill with its key numbers and a four-layer request path
   drawn in code, then JERAT (4th place, National Agentic AI Challenge 2026) and smaller projects.
 - **02 About · 03 Experience · 04 Skills · 05 Education & Certifications**
@@ -55,6 +56,7 @@ Other scripts: `npm run build` (production build into `dist/`) and `npm run prev
 public/
   CV_HENG_JING_YU.pdf   the CV behind every "Resume" link
   favicon.svg
+  og.png                the preview image when the link is shared
 src/
   data/portfolio.js     ALL visible content: profile, hero, and each section of the page
   data/logos.js         tech logos shown in the footer logo loop

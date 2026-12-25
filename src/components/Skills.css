@@ -5,9 +5,15 @@
 
 .skills-items {
   grid-column: 4 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
   margin: 0;
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-h3);
   color: var(--bone);
 }
 

@@ -1,0 +1,110 @@
+.flow {
+  grid-column: 8 / -1;
+  grid-row: 1 / span 3;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 420px;
+  margin: 0;
+}
+
+.flow-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.flow-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Layer names sit just above their line. */
+.flow-layer {
+  position: absolute;
+  right: 0;
+  padding: 0 0 var(--space-1) var(--space-2);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
+  color: var(--bone-70);
+  transform: translateY(-100%);
+}
+
+.flow-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--bone-60);
+}
+
+.flow-count {
+  margin-left: auto;
+  color: var(--bone);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.flow-rush {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font: inherit;
+  color: var(--bone);
+  background: none;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-hover) var(--ease-out),
+    transform var(--dur-hover) var(--ease-out);
+}
+
+.flow-rush:hover {
+  border-color: var(--bone);
+}
+
+.flow-rush:active {
+  transform: scale(0.97);
+}
+
+.flow-rush:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+@media (max-width: 900px) {
+  .flow {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 0;
+    margin-top: var(--space-7);
+  }
+
+  .flow-stage {
+    flex: none;
+    height: 260px;
+  }
+}
+
+@media (max-width: 640px) {
+  .flow-note {
+    display: none;
+  }
+
+  .flow-count {
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+
+/* Nothing moves, so there is nothing to send. */
+@media (prefers-reduced-motion: reduce) {
+  .flow-rush {
+    display: none;
+  }
+}

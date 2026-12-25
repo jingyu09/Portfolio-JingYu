@@ -12,7 +12,7 @@
 }
 
 .hero-name {
-  grid-column: 1 / span 10;
+  grid-column: 1 / span 7;
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--fs-mega);
@@ -37,7 +37,7 @@
 }
 
 .hero-positioning {
-  grid-column: 1 / span 8;
+  grid-column: 1 / span 7;
   margin: var(--space-6) 0 0;
   font-family: var(--font-text);
   font-size: var(--fs-h3);
@@ -48,7 +48,7 @@
 }
 
 .hero-actions {
-  grid-column: 1 / -1;
+  grid-column: 1 / span 7;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -89,6 +89,14 @@
   height: var(--marker);
   border-radius: 50%;
   background: var(--signal);
+}
+
+@media (max-width: 900px) {
+  .hero-name,
+  .hero-positioning,
+  .hero-actions {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 640px) {

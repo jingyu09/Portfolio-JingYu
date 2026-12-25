@@ -4,6 +4,9 @@ import Section, { stagger } from "./Section";
 import { certifications, education, experience } from "../data/portfolio";
 import "./Timeline.css";
 
+// "**178** people" in the data file: the marked part is shown in full bone.
+const emphasise = (text) => text.split("**").map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part));
+
 // Rows of PERIOD (mono) | title / org / bullets.
 function Rows({ items, delay }) {
   return (
@@ -17,7 +20,7 @@ function Rows({ items, delay }) {
             {item.bullets?.length ? (
               <ul className="row-bullets">
                 {item.bullets.map((b) => (
-                  <li key={b}>{b}</li>
+                  <li key={b}>{emphasise(b)}</li>
                 ))}
               </ul>
             ) : null}
@@ -37,11 +40,11 @@ export function Education() {
       <h3 className="section-sub meta reveal" style={stagger(2)}>
         Certifications
       </h3>
-      <ol className="rows reveal" style={stagger(3)}>
+      <ol className="certs reveal" style={stagger(3)}>
         {certifications.map((c) => (
-          <li className="row cert-row" key={c.title}>
-            <p className="meta row-when">{c.period}</p>
-            <div className="row-main cert-main">
+          <li className="cert" key={c.title}>
+            <p className="meta cert-when">{c.period}</p>
+            <div className="cert-main">
               <h4 className="row-title">{c.title}</h4>
               <p className="row-org">{c.org}</p>
             </div>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon } from "@hugeicons/core-free-icons";
 import { hero, profile } from "../data/portfolio";
+import RequestFlow from "./RequestFlow";
 import "./Hero.css";
 
 // Current time in a given time zone, as HH:MM, refreshed every 15 seconds.
@@ -50,7 +51,7 @@ export default function Hero() {
           {nameLines.map((line, i) => (
             <span className="hero-line" key={line}>
               <span className="hero-line-inner" style={{ "--d": `${i * 90}ms` }}>
-                {line}
+                {line}{" "}
               </span>
             </span>
           ))}
@@ -72,6 +73,8 @@ export default function Hero() {
             LinkedIn {arrow}
           </a>
         </div>
+
+        <RequestFlow />
 
         <dl className="hero-meta">
           {hero.meta.map((item, i) => (

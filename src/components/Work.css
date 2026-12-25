@@ -146,6 +146,32 @@
   border-bottom: 1px solid var(--hairline);
 }
 
+/* 148 entries, one tick each. */
+.rank {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 72px;
+  margin-top: var(--space-7);
+}
+
+.rank span {
+  flex: none;
+  width: 1px;
+  height: 36px;
+  background: var(--bone-45);
+}
+
+.rank .is-me {
+  width: 3px;
+  height: 100%;
+  background: var(--signal);
+}
+
+.rank + .work-stats {
+  margin-top: var(--space-6);
+}
+
 .work-award-head {
   display: flex;
   flex-wrap: wrap;

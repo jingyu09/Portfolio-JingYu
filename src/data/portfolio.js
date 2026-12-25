@@ -14,6 +14,12 @@ export const profile = {
 // Hero (redesign): one-line positioning and the four-column meta row under it.
 export const hero = {
   positioning: "Backend · Java / Spring Boot · High-concurrency systems",
+  // The animated request path beside the name (a simplified run of Blueprint Seckill).
+  flow: {
+    caption: "Blueprint Seckill, simplified",
+    layers: ["Rate limiting", "Redis + Lua", "RabbitMQ", "MySQL"],
+    alt: "Simplified simulation of Blueprint Seckill: requests pass rate limiting, Redis and RabbitMQ, and MySQL stores exactly 40 orders for 40 items."
+  },
   meta: [
     { label: "Role", value: "CS Year 2 · UM" },
     { label: "Based in", value: "Kuala Lumpur, MY" },
@@ -49,7 +55,7 @@ export const work = {
   featured: {
     name: "Blueprint Seckill",
     kind: "Featured project · Backend",
-    summary: seckillBullets[0],
+    summary: "The backend of a high-concurrency flash-sale system, built with Java and Spring Boot.",
     url: "https://github.com/jingyu09/blueprint-seckill",
     desc: "4-layer flash-sale architecture: rate limiting, Redis, message queue, MySQL",
     stats: [
@@ -74,6 +80,7 @@ export const work = {
     kind: "Award · National Agentic AI Challenge 2026",
     summary:
       "A training agent that safely simulates scams across SMS, chat, email and phone calls, so people learn to spot the real ones. Built by Team SateKing (University of Malaya) for Festival IDEA Putrajaya 2026.",
+    rank: { place: 4, of: 148 }, // drawn as 148 ticks
     stats: [
       { value: "4th", label: "Place out of 148 entries · IPT category" },
       { value: "RM2k", label: "R&D matching grant" },
@@ -199,8 +206,8 @@ export const experience = [
     org: "Mental Health Week 2025",
     period: "Oct 2025 – Dec 2025",
     bullets: [
-      "Led the logistics committee for a 178-attendee campus event, with zero delivery delays.",
-      "Managed a strict RM3,000 budget across 85 procured items, negotiating vendor quotes for custom apparel.",
+      "Led the logistics committee for a **178-attendee** campus event, with **zero** delivery delays.",
+      "Managed a strict **RM3,000** budget across **85** procured items, negotiating vendor quotes for custom apparel.",
       "Built an inventory and budget tracker in Google Sheets to monitor expenses in real time.",
       "Coordinated on-demand courier schedules for material distribution and event transport."
     ]

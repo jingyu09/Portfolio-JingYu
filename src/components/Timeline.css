@@ -1,31 +1,57 @@
-.cert-row {
-  align-items: start;
+/* Certifications: a 2 x 2 table of equal cells, split by hairlines. */
+.certs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+}
+
+.cert {
+  display: flex;
+  flex-direction: column;
+  min-height: 208px;
+  padding: var(--space-5);
+  background: var(--ink-0);
+  transition: background-color var(--dur-hover) var(--ease-out);
+}
+
+.cert:hover {
+  background: var(--ink-1);
+}
+
+.cert-when {
+  margin: 0 0 var(--space-3);
 }
 
 .cert-main {
-  grid-column: 3 / span 5;
+  margin-bottom: var(--space-5);
+}
+
+.cert .row-title {
+  text-wrap: balance;
 }
 
 .cert-verify {
-  grid-column: 8 / -1;
-  justify-self: end;
+  align-self: flex-start;
+  margin-top: auto;
 }
 
 /* No public verify link: show the credential ID in the same spot, as plain meta text. */
 .cert-id {
-  margin: 0;
+  margin-bottom: 0;
   color: var(--bone-70);
-  white-space: nowrap;
 }
 
 @media (max-width: 640px) {
-  .cert-main,
-  .cert-verify {
-    grid-column: 1 / -1;
+  .certs {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .cert-verify {
-    justify-self: start;
-    margin-top: var(--space-3);
+  .cert {
+    min-height: 0;
   }
 }

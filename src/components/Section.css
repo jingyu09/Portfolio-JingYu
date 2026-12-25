@@ -71,13 +71,20 @@
   transition: background-color var(--dur-hover) var(--ease-out);
 }
 
+/* A list that opens a section sits right under the section line, so it needs no line of its own. */
+.section-body > .rows:first-child > .row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
 .row:hover {
   background: var(--ink-1);
 }
 
 .row-when {
   grid-column: 1 / span 2;
-  padding-top: 0.35em; /* sit on the first line of the title */
+  margin: 0;
+  padding-top: 0.5em; /* centre on the first line of the title */
 }
 
 .row-main {
@@ -103,7 +110,7 @@
 }
 
 .row-bullets {
-  max-width: var(--measure);
+  max-width: 72ch;
   margin: var(--space-3) 0 0;
   padding: 0;
   list-style: none;
@@ -115,6 +122,12 @@
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--bone-70);
+  text-wrap: pretty;
+}
+
+.row-bullets strong {
+  font-weight: var(--fw-medium);
+  color: var(--bone);
 }
 
 .row-bullets li + li {

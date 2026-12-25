@@ -26,6 +26,17 @@ function Architecture({ layers }) {
   );
 }
 
+// One tick per entry in the competition; the winning place is the tall red one.
+function Rank({ place, of }) {
+  return (
+    <div className="rank" role="img" aria-label={`Placed ${place} out of ${of} entries`}>
+      {Array.from({ length: of }, (_, i) => (
+        <span key={i} className={i + 1 === place ? "is-me" : undefined} />
+      ))}
+    </div>
+  );
+}
+
 // Award-winning team project: a flat block (hairlines, no glass) under the featured panel,
 // so the glass panel stays the single floating object in the page body.
 function Award({ a }) {
@@ -37,6 +48,7 @@ function Award({ a }) {
       </div>
       <h3 className="work-name">{a.name}</h3>
       <p className="work-summary">{a.summary}</p>
+      <Rank {...a.rank} />
 
       <dl className="work-stats">
         {a.stats.map((s) => (
